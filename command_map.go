@@ -4,10 +4,11 @@ import (
 	"fmt"
 
 	"github.com/temir988/pokedexcli/internal/pokeapi"
+	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
-func commandMap(cfg *config) error {
-	data, err := pokeapi.GetAreas(cfg.Next)
+func commandMap(cfg *config, cache *pokecache.Cache) error {
+	data, err := pokeapi.GetAreas(cfg.Next, cache)
 	if err != nil {
 		return err
 	}

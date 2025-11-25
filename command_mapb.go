@@ -4,14 +4,15 @@ import (
 	"fmt"
 
 	"github.com/temir988/pokedexcli/internal/pokeapi"
+	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, c *pokecache.Cache) error {
 	if cfg.Previous == nil {
 		fmt.Println("you're on the first page")
 		return nil
 	}
-	data, err := pokeapi.GetAreas(cfg.Previous)
+	data, err := pokeapi.GetAreas(cfg.Previous, c)
 	if err != nil {
 		return err
 	}

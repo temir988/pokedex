@@ -5,11 +5,15 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
+
+	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
 func startRepl() {
 	reader := bufio.NewScanner(os.Stdin)
 	cfg := config{}
+	cache := pokecache.NewCache(1 * time.Second)
 	for {
 		fmt.Print("Pokedex > ")
 		reader.Scan()
@@ -23,7 +27,7 @@ func startRepl() {
 
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback(&cfg)
+			err := command.callback(&cfg, &cache)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -49,7 +53,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(cfg *config) error
+	callback    func(cfg *config, c *pokecache.Cache) error
 }
 
 func getCommands() map[string]cliCommand {
