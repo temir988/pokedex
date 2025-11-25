@@ -7,7 +7,7 @@ import (
 	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
-func commandMap(cfg *config, cache *pokecache.Cache) error {
+func commandMap(cfg *config, cache *pokecache.Cache, _ string) error {
 	data, err := pokeapi.GetAreas(cfg.Next, cache)
 	if err != nil {
 		return err

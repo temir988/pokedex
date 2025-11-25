@@ -6,7 +6,7 @@ import (
 	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
-func commandHelp(cfg *config, c *pokecache.Cache) error {
+func commandHelp(cfg *config, c *pokecache.Cache, _ string) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")

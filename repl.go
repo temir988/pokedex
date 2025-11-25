@@ -13,7 +13,7 @@ import (
 func startRepl() {
 	reader := bufio.NewScanner(os.Stdin)
 	cfg := config{}
-	cache := pokecache.NewCache(1 * time.Second)
+	cache := pokecache.NewCache(300 * time.Second)
 	for {
 		fmt.Print("Pokedex > ")
 		reader.Scan()
@@ -24,10 +24,14 @@ func startRepl() {
 		}
 
 		commandName := words[0]
+		var param string
+		if len(words) > 1 {
+			param = words[1]
+		}
 
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback(&cfg, &cache)
+			err := command.callback(&cfg, &cache, param)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -53,7 +57,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(cfg *config, c *pokecache.Cache) error
+	callback    func(cfg *config, c *pokecache.Cache, p string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -77,6 +81,11 @@ func getCommands() map[string]cliCommand {
 			name:        "map back",
 			description: "get prev list of location areas",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "explore location",
+			callback:    commandExplore,
 		},
 	}
 }

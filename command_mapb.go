@@ -7,7 +7,7 @@ import (
 	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
-func commandMapb(cfg *config, c *pokecache.Cache) error {
+func commandMapb(cfg *config, c *pokecache.Cache, _ string) error {
 	if cfg.Previous == nil {
 		fmt.Println("you're on the first page")
 		return nil
