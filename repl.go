@@ -7,12 +7,15 @@ import (
 	"strings"
 	"time"
 
+	"github.com/temir988/pokedexcli/internal/pokeapi"
 	"github.com/temir988/pokedexcli/internal/pokecache"
 )
 
 func startRepl() {
 	reader := bufio.NewScanner(os.Stdin)
-	cfg := config{}
+	cfg := config{
+		Pokedex: make(map[string]pokeapi.Pokemon),
+	}
 	cache := pokecache.NewCache(300 * time.Second)
 	for {
 		fmt.Print("Pokedex > ")
@@ -52,6 +55,7 @@ func cleanInput(text string) []string {
 type config struct {
 	Next     *string
 	Previous *string
+	Pokedex  map[string]pokeapi.Pokemon
 }
 
 type cliCommand struct {
@@ -83,9 +87,14 @@ func getCommands() map[string]cliCommand {
 			callback:    commandMapb,
 		},
 		"explore": {
-			name:        "explore",
-			description: "explore location",
+			name:        "explore <location>",
+			description: "explore provided location",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch <name>",
+			description: "try to catch provided pokemon",
+			callback:    commandCatch,
 		},
 	}
 }

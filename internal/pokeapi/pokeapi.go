@@ -76,10 +76,10 @@ type PokemonEncounter struct {
 	} `json:"version_details"`
 }
 
-const ENDPOINT = "https://pokeapi.co/api/v2/location-area"
+const ENDPOINT = "https://pokeapi.co/api/v2/"
 
 func GetAreas(pageUrl *string, cache *pokecache.Cache) (LocationAreaResponse, error) {
-	url := ENDPOINT + "?offset=0&limit=20"
+	url := ENDPOINT + "location-area?offset=0&limit=20"
 	if pageUrl != nil {
 		url = *pageUrl
 	}
@@ -108,10 +108,10 @@ func GetAreas(pageUrl *string, cache *pokecache.Cache) (LocationAreaResponse, er
 }
 
 func GetLocationDetails(pokeName string, cache *pokecache.Cache) ([]PokemonEncounter, error) {
-	url := fmt.Sprintf("%s/%s", ENDPOINT, pokeName)
+	url := fmt.Sprintf("%s/location-area/%s", ENDPOINT, pokeName)
 	data, ok := cache.Get(url)
 	if !ok {
-		// fmt.Println("Dont found cache data, making request to: ", url)
+		fmt.Println("Dont found cache data, making request to: ", url)
 		res, err := http.Get(url)
 		if err != nil {
 			return []PokemonEncounter{}, err
@@ -130,4 +130,29 @@ func GetLocationDetails(pokeName string, cache *pokecache.Cache) ([]PokemonEncou
 	}
 
 	return result.PokemonEncounters, nil
+}
+
+func CatchPokemon(name string, cache *pokecache.Cache) (Pokemon, error) {
+	url := ENDPOINT + "pokemon/" + name
+	data, ok := cache.Get(url)
+	if !ok {
+		fmt.Println("Dont found cache data, making request to: ", url)
+		res, err := http.Get(url)
+		if err != nil {
+			return Pokemon{}, err
+		}
+		defer res.Body.Close()
+
+		data, err = io.ReadAll(res.Body)
+		if err != nil {
+			return Pokemon{}, err
+		}
+		cache.Add(url, data)
+	}
+	var result Pokemon
+	if err := json.Unmarshal(data, &result); err != nil {
+		return Pokemon{}, err
+	}
+
+	return result, nil
 }

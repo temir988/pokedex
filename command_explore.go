@@ -9,9 +9,10 @@ import (
 )
 
 func commandExplore(cfg *config, c *pokecache.Cache, location string) error {
-	if len(location) == 0 {
+	if location == "" {
 		return errors.New("you must provide a location name")
 	}
+
 	title := fmt.Sprintf("Exploring %s...", location)
 	fmt.Println(title)
 	data, err := pokeapi.GetLocationDetails(location, c)
