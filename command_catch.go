@@ -25,11 +25,11 @@ func commandCatch(cfg *config, c *pokecache.Cache, name string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("pokemon exp is %v!", pokemon.BaseExperience)
 	fmt.Println()
 	isCatched := tryToWin(pokemon.BaseExperience)
 	if isCatched {
-		fmt.Printf("%s was caught!", name)
+		fmt.Printf("%s was caught!\n", name)
+		fmt.Println("You may now inspect it with the inspect command.")
 		cfg.Pokedex[name] = pokemon
 	} else {
 		fmt.Printf("%s escaped!", name)

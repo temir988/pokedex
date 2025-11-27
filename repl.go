@@ -96,5 +96,15 @@ func getCommands() map[string]cliCommand {
 			description: "try to catch provided pokemon",
 			callback:    commandCatch,
 		},
+		"inspect": {
+			name:        "inspect <name>",
+			description: "show stat of pokemon",
+			callback:    commandInspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "show all pokemos that you have",
+			callback:    commandPokedex,
+		},
 	}
 }
